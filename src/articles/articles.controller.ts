@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards, ParseIntPipe } from '@nestjs/common'
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards, ParseIntPipe, Query } from '@nestjs/common'
 import { ArticlesService } from './articles.service'
 import { CreateArticleDto } from './dto/create-article.dto'
 import { UpdateArticleDto } from './dto/update-article.dto'
@@ -6,6 +6,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger'
 import { JwtAuthGuard } from '../auth/jwt-auth.guard'
 import { CurrentUser } from '../auth/current-user.decorator'
 import { Public } from '../common/public.decorator'
+import { QueryArticlesDto } from './dto/query-articles.dto'
 
 @ApiTags('articles')
 @ApiBearerAuth()
@@ -16,8 +17,8 @@ export class ArticlesController {
 
   @Get()
   @Public()
-  findAll() {
-    return this.articles.findAll()
+  findAll(@Query() query: QueryArticlesDto) {
+    return this.articles.findAll(query)
   }
 
   @Get(':id')
